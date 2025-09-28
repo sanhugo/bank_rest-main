@@ -1,0 +1,63 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1758821135777-5
+      author: Acer Nitro
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addNotNullConstraint:
+            columnName: last4
+            tableName: cards
+  - changeSet:
+      id: 1758821135777-7
+      author: Acer Nitro
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createSequence:
+            sequenceName: pan_seq
+            startValue: 1
+            incrementBy: 1
+  - changeSet:
+      id: 1758821135777-1
+      author: Acer Nitro
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - dropColumn:
+            columnName: cents
+            tableName: cards
+  - changeSet:
+      id: 1758821135777-2
+      author: Acer Nitro
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    validateNullable: true
+                  name: cents
+                  type: INT
+            tableName: cards
+  - changeSet:
+      id: 1758821135777-3
+      author: Acer Nitro
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - dropColumn:
+            columnName: tansactioncents
+            tableName: transactions
+  - changeSet:
+      id: 1758821135777-4
+      author: Acer Nitro
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    validateNullable: true
+                  name: tansactioncents
+                  type: INT
+            tableName: transactions
+

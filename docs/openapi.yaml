@@ -1,0 +1,474 @@
+openapi: 3.1.0
+info:
+  title: Bank Card System API
+  description: API системы обслуживания банковских карт
+  contact:
+    name: Alexandr Cherentsov
+    email: sanhugo4u@hotmail.com
+  version: 1.0.0
+servers:
+- url: http://localhost:8080
+  description: Generated server url
+security:
+- JWT: []
+tags:
+- name: Контроллер транзакций
+  description: Создание переводов между картами пользователя
+- name: Контроллер карт
+  description: Позволяет обрабатывать операции с картами
+- name: Контроллер пользователей
+  description: Позволяет проводить операции с пользователями
+paths:
+  /api/users/edit_rights:
+    put:
+      tags:
+      - Контроллер пользователей
+      summary: Добавление роли пользователя
+      description: Добавляет роль пользователю (только для администраторов)
+      operationId: addRoleToUser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserDto"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+  /api/cards/request:
+    put:
+      tags:
+      - Контроллер карт
+      summary: Запрос на блокировку карты
+      description: Позволяет пользователю отправить запрос на блокировку карты
+      operationId: requestCardForBlock
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CardPanDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+  /api/cards/blockCard:
+    put:
+      tags:
+      - Контроллер карт
+      summary: Блокировка карты администратором
+      description: Позволяет заблокировать карту пользователя
+      operationId: blockCard
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CardPanDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+  /api/cards/activate:
+    put:
+      tags:
+      - Контроллер карт
+      summary: Активация карты
+      operationId: activateCard
+      parameters:
+      - name: cardPanDTO
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/CardPanDTO"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+  /api/users/register:
+    post:
+      tags:
+      - Контроллер пользователей
+      summary: Регистрация пользователя
+      description: Обработчик регистрации
+      operationId: addUser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserRegDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+  /api/transactions/new:
+    post:
+      tags:
+      - Контроллер транзакций
+      summary: Создание нового перевода
+      operationId: newTransaction
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransactionDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+  /api/cards/add:
+    post:
+      tags:
+      - Контроллер карт
+      summary: Добавление карты пользователя
+      description: Позволяет завести карту на пользователя
+      operationId: createCard
+      parameters:
+      - name: login
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+  /api/auth/login:
+    post:
+      tags:
+      - auth-controller
+      summary: Авторизация и аутентификация пользователя
+      operationId: generateToken
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserRegDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+  /api/users/getuser:
+    get:
+      tags:
+      - Контроллер пользователей
+      summary: Вывод UUID пользователя по его логину
+      description: Позволяет получить идентификатор пользователя по его логину (функция
+        для вывода UUID)
+      operationId: getUserCard
+      parameters:
+      - name: login
+        in: query
+        description: login
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+                format: uuid
+  /api/cards/me:
+    get:
+      tags:
+      - Контроллер карт
+      summary: Получить карты пользователя
+      description: Позволяет просмотреть пользователю информацию о своих картах
+      operationId: getUserCards
+      parameters:
+      - name: requestedBlock
+        in: query
+        description: Запрашивалась ли блокировка
+        required: false
+        schema:
+          type: boolean
+      - name: expiryDate
+        in: query
+        description: Дата окончания срока действия (yyyy-MM-dd)
+        required: false
+        schema:
+          type: string
+          format: date
+      - name: state
+        in: query
+        description: Состояние карты
+        required: false
+        schema:
+          type: string
+          enum:
+          - INACTIVE
+          - ACTIVE
+          - BLOCKED
+          - EXPIRED
+      - name: page
+        in: query
+        description: Номер страницы (начиная с 0)
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+          minimum: 0
+      - name: size
+        in: query
+        description: Размер страницы
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+          maximum: 100
+          minimum: 1
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PageUserCardDTO"
+  /api/cards/allcards:
+    get:
+      tags:
+      - Контроллер карт
+      summary: Вывод всех карт
+      description: Просмотр карт всех пользователей
+      operationId: getAllCardList
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CardVisualAdminDTO"
+components:
+  schemas:
+    UserDto:
+      type: object
+      description: UUID пользователя
+      properties:
+        login:
+          type: string
+          description: Идентификатор пользователя
+        role:
+          type: string
+          description: Новая роль
+      required:
+      - login
+      - role
+    CardPanDTO:
+      type: object
+      properties:
+        encryptedPan:
+          type: string
+          description: Зашифрованный номер карты
+          minLength: 1
+    UserRegDTO:
+      type: object
+      description: Данные для входа пользователя
+      properties:
+        login:
+          type: string
+          description: Логин пользователя
+          minLength: 1
+        password:
+          type: string
+          description: Пароль пользователя
+          minLength: 1
+    TransactionDTO:
+      type: object
+      description: Перевод между картами пользователя
+      properties:
+        outcomingpan:
+          type: string
+          description: "Карта, с которой осуществляется перевод"
+          minLength: 1
+        incomingpan:
+          type: string
+          description: "Карта, на которую осуществляется перевод"
+          minLength: 1
+        rubles:
+          type: integer
+          format: int64
+          description: "Количество рублей, переводимых с карты на карту"
+        cents:
+          type: integer
+          format: int32
+          description: "Количество копеек, переводимых с карты на карту"
+    PageUserCardDTO:
+      type: object
+      properties:
+        totalPages:
+          type: integer
+          format: int32
+        totalElements:
+          type: integer
+          format: int64
+        size:
+          type: integer
+          format: int32
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/UserCardDTO"
+        number:
+          type: integer
+          format: int32
+        sort:
+          $ref: "#/components/schemas/SortObject"
+        numberOfElements:
+          type: integer
+          format: int32
+        first:
+          type: boolean
+        last:
+          type: boolean
+        pageable:
+          $ref: "#/components/schemas/PageableObject"
+        empty:
+          type: boolean
+    PageableObject:
+      type: object
+      properties:
+        offset:
+          type: integer
+          format: int64
+        sort:
+          $ref: "#/components/schemas/SortObject"
+        paged:
+          type: boolean
+        pageNumber:
+          type: integer
+          format: int32
+        pageSize:
+          type: integer
+          format: int32
+        unpaged:
+          type: boolean
+    SortObject:
+      type: object
+      properties:
+        empty:
+          type: boolean
+        sorted:
+          type: boolean
+        unsorted:
+          type: boolean
+    UserCardDTO:
+      type: object
+      description: Сущность для отображения карт конкретного пользователя
+      properties:
+        encryptedPan:
+          type: string
+          description: Зашифрованный номер карты
+          minLength: 1
+        last4:
+          type: string
+          description: Последние 4 цифры PAN
+          minLength: 1
+        expiryDate:
+          type: string
+          format: date
+          description: Дата окончания срока действия карты
+        state:
+          type: string
+          description: Состояние карты
+          enum:
+          - INACTIVE
+          - ACTIVE
+          - BLOCKED
+          - EXPIRED
+        requestedblock:
+          type: boolean
+          description: Запрашивалась ли блокировка карты?
+        rubles:
+          type: integer
+          format: int64
+          description: Баланс (рубли)
+        cents:
+          type: integer
+          format: int32
+          description: Баланс (копейки)
+      required:
+      - cents
+      - expiryDate
+      - requestedblock
+      - rubles
+      - state
+    CardVisualAdminDTO:
+      type: object
+      description: Сущность для отображения карт всех пользователей
+      properties:
+        encryptedPan:
+          type: string
+          description: Зашифрованный номер карты
+          minLength: 1
+        last4:
+          type: string
+          description: Номер карты
+          minLength: 1
+        ownerLogin:
+          type: string
+          description: Логин пользователя
+          minLength: 1
+        ownerPublicId:
+          type: string
+          format: uuid
+          description: Идентификатор пользователя
+          minLength: 1
+        expiryDate:
+          type: string
+          format: date
+          description: Срок окончания действия карты
+        state:
+          type: string
+          description: Состояние карты пользователя
+          enum:
+          - INACTIVE
+          - ACTIVE
+          - BLOCKED
+          - EXPIRED
+        requestedblock:
+          type: boolean
+          description: Запрос на блокировку
+      required:
+      - expiryDate
+      - requestedblock
+      - state
+  securitySchemes:
+    JWT:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

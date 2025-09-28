@@ -1,0 +1,215 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1758737259466-1
+      author: Acer Nitro
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_cards
+                  name: id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: encrypted_pan
+                  type: VARCHAR(512)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: user_id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: expiry_date
+                  type: DATE
+              - column:
+                  constraints:
+                    nullable: false
+                  name: state
+                  type: VARCHAR(20)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: requestedblock
+                  type: BOOLEAN
+              - column:
+                  constraints:
+                    nullable: false
+                  name: rubles
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: cents
+                  type: TINYINT
+            tableName: cards
+  - changeSet:
+      id: 1758737259466-2
+      author: Acer Nitro
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_transactions
+                  name: id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: outcomingcardid
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: incomingcardid
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: transactionrubles
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: tansactioncents
+                  type: TINYINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: transactiondate
+                  type: DATE
+              - column:
+                  constraints:
+                    nullable: false
+                  name: transactiontime
+                  type: TIME
+            tableName: transactions
+  - changeSet:
+      id: 1758737259466-3
+      author: Acer Nitro
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_users
+                  name: id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: login
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: public_id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: password
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: role
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: enabled
+                  type: BOOLEAN
+              - column:
+                  constraints:
+                    nullable: false
+                  name: account_non_expired
+                  type: BOOLEAN
+              - column:
+                  constraints:
+                    nullable: false
+                  name: account_non_locked
+                  type: BOOLEAN
+              - column:
+                  constraints:
+                    nullable: false
+                  name: credentials_non_expired
+                  type: BOOLEAN
+            tableName: users
+  - changeSet:
+      id: 1758737259466-4
+      author: Acer Nitro
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: encrypted_pan
+            constraintName: uc_cards_encrypted_pan
+            tableName: cards
+  - changeSet:
+      id: 1758737259466-5
+      author: Acer Nitro
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: login
+            constraintName: uc_users_login
+            tableName: users
+  - changeSet:
+      id: 1758737259466-6
+      author: Acer Nitro
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addUniqueConstraint:
+            columnNames: public_id
+            constraintName: uc_users_publicid
+            tableName: users
+  - changeSet:
+      id: 1758737259466-7
+      author: Acer Nitro
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: user_id
+            baseTableName: cards
+            constraintName: FK_CARDS_ON_USER
+            referencedColumnNames: id
+            referencedTableName: users
+  - changeSet:
+      id: 1758737259466-8
+      author: Acer Nitro
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: incomingcardid
+            baseTableName: transactions
+            constraintName: FK_TRANSACTIONS_ON_INCOMINGCARDID
+            referencedColumnNames: id
+            referencedTableName: cards
+  - changeSet:
+      id: 1758737259466-9
+      author: Acer Nitro
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: outcomingcardid
+            baseTableName: transactions
+            constraintName: FK_TRANSACTIONS_ON_OUTCOMINGCARDID
+            referencedColumnNames: id
+            referencedTableName: cards
+

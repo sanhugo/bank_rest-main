@@ -1,0 +1,33 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+springdoc:
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    operations-sorter: method
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  show-actuator: true
+  default-produces-media-type: application/json
+
+
+spring:
+  liquibase:
+    change-log: classpath:/db/migration/changelog-master.yaml
+  application:
+    name: bank_rest
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:cards}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASS:hugo4PG17;}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:your-secret-key-change-in-production}
+    expiration: ${JWT_EXPIRATION:3600000}
