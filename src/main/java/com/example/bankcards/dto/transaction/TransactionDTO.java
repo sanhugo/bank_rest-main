@@ -8,6 +8,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * DTO с информацией для проверки возможности перевода между картами
+ */
 
 @Getter
 @Setter

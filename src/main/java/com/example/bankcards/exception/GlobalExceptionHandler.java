@@ -8,6 +8,9 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import java.util.Map;
 
+/**
+ * Обработчик исключений
+ */
 @ControllerAdvice
 public class GlobalExceptionHandler {
 

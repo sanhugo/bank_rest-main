@@ -10,7 +10,7 @@ import lombok.Getter;
 import java.time.LocalDate;
 
 /**
- * DTO for {@link com.example.bankcards.entity.Card}
+ * DTO для отображения карты пользователю
  */
 @AllArgsConstructor
 @Getter

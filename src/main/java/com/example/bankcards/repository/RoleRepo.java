@@ -6,6 +6,9 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
+/**
+ * РЕпозиторий ролей
+ */
 @Repository
 public interface RoleRepo extends JpaRepository<Role,Integer> {
     Optional<Role> findByName(String name);

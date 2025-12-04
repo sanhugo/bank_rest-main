@@ -2,6 +2,9 @@ package com.example.bankcards.entity;
 
 import lombok.Getter;
 
+/**
+ * Состояния карты
+ */
 @Getter
 public enum CardState {
     INACTIVE("Не активирована"),

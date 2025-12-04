@@ -14,6 +14,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * DAO для карт
+ */
 @Repository
 public interface CardRepo extends JpaRepository<Card,Long>, JpaSpecificationExecutor<Card> {
     Card findByEncryptedPan(String encryptedPan);

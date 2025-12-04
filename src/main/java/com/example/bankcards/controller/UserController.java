@@ -12,6 +12,10 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
+/**
+ * Контроллер для работы с пользователями (регистрация, добавление роли пользователя)
+ */
+
 @RestController
 @RequestMapping("/api/users")
 @Tag(name = "Контроллер пользователей", description = "Позволяет проводить операции с пользователями")

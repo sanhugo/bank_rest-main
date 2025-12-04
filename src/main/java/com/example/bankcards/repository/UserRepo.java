@@ -10,6 +10,9 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
+/**
+ * Репозиторий пользователей
+ */
 @Repository
 public interface UserRepo extends JpaRepository<User,Long> {
     boolean existsByLogin(String login);

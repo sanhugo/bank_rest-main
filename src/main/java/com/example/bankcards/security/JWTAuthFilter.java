@@ -34,7 +34,6 @@ public class JWTAuthFilter extends OncePerRequestFilter {
             UserDetails user = userService.loadUserByUsername(username);
             if (jwtValidator.validate(username,user,token))
             {
-                System.out.println(user.getAuthorities());
                 UsernamePasswordAuthenticationToken t =  new UsernamePasswordAuthenticationToken(user,null,user.getAuthorities());
                 t.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(t);

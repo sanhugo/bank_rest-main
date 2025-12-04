@@ -6,6 +6,10 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 
+/**
+ * Сущность карты
+ */
+
 @Entity
 @Table(name = "cards")
 @Getter

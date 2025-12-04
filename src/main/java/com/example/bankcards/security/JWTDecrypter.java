@@ -9,6 +9,9 @@ import org.springframework.stereotype.Component;
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 
+/**
+ * Расшифровщик JWT-токена
+ */
 @Component
 public class JWTDecrypter {
     private final JwtConfig jwtConfig;

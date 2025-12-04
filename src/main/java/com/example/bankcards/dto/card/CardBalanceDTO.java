@@ -7,6 +7,10 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * DTO для просмотра баланса карты (используется для сверки, можно ли выполнить перевод)
+ */
+
 @Getter
 @Setter
 @AllArgsConstructor

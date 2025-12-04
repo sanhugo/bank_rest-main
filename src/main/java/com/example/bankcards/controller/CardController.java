@@ -24,6 +24,10 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ * Контроллер для операций с картами (запрос на блокировку, блокировка, создание карты, просмотр карт)
+ */
+
 @RestController
 @Validated
 @RequestMapping("/api/cards")

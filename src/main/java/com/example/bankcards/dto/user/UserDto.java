@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * DTO for {@link com.example.bankcards.entity.User}
+ * DTO для добавления роли пользователю
  */
 @AllArgsConstructor
 @NoArgsConstructor

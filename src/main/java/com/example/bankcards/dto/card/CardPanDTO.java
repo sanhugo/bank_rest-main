@@ -5,6 +5,10 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
+/**
+ * DTO зашифрованного номера карты
+ */
+
 @Data
 @AllArgsConstructor
 public class CardPanDTO {

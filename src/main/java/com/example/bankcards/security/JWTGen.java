@@ -11,6 +11,9 @@ import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
+/**
+ * Генератор JWT-токенов
+ */
 @Component
 public class JWTGen {
     private final JwtConfig jwtConfig;

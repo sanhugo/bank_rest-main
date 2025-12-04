@@ -4,6 +4,9 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Repository;
 
+/**
+ * Последовательность для генерации номеров карт
+ */
 @Repository
 public class PanSequenceDAO { //sequence для генерации PAN (чтобы избежать коллизий и повторений)
 

@@ -10,6 +10,10 @@ import lombok.Setter;
 
 import java.util.Set;
 
+/**
+ * DTO с информацией для генерации JWT-токена
+ */
+
 @AllArgsConstructor
 @Schema(description = "Класс для генерации токена пользователя")
 @Getter

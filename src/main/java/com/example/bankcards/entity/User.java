@@ -10,6 +10,10 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.UUID;
 
+
+/**
+ * Пользователи
+ */
 @Entity
 @Table(name = "users")
 @Getter

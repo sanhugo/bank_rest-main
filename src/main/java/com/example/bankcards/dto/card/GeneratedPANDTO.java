@@ -5,6 +5,10 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * DTO с зашифрованным номером карты и последними 4 цифрами карты
+ */
+
 @AllArgsConstructor
 @Getter
 @Setter

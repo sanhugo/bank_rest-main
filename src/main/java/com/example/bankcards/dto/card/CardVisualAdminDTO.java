@@ -12,7 +12,7 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 /**
- * DTO for {@link com.example.bankcards.entity.Card}
+ * DTO для отображения карт пользователей администраторам
  */
 @NoArgsConstructor
 @Getter

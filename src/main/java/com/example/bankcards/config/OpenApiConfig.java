@@ -14,6 +14,9 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+/**
+ * Класс конфигурации для создания OpenAPI документации
+ */
 @OpenAPIDefinition(
         info = @Info(
                 title = "Bank Card System API",
@@ -49,14 +52,10 @@ public class OpenApiConfig {
             Path output = Path.of("docs/openapi.yaml");
             Files.createDirectories(output.getParent());
 
-            System.out.println("🌐 Fetching OpenAPI schema from " + urlString);
-
             // Используем URI + toURL() вместо deprecated конструктора URL(String)
             try (InputStream in = java.net.URI.create(urlString).toURL().openStream()) {
                 Files.copy(in, output, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
             }
-
-            System.out.println("✅ OpenAPI schema saved to " + output.toAbsolutePath());
         };
     }
 }

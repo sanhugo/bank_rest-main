@@ -7,6 +7,10 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * DTO для изменения баланса карты вследствие успешно проведенного перевода
+ */
+
 @Getter
 @Setter
 @AllArgsConstructor
